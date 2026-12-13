@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+data/raw/
+data/index/
+data/index_toy/
+data/llm_cache.sqlite
+results_toy/
+.DS_Store
+logs/
+
+.env.*
+!.env.example

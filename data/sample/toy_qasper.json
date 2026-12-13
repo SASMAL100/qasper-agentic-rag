@@ -1,0 +1,747 @@
+{
+ "P1": {
+  "title": "BERT-based Sentiment Classification for Hindi Tweets",
+  "abstract": "We study sentiment classification of Hindi tweets using multilingual BERT and compare it with classical baselines. Our model improves macro F1 over strong baselines.",
+  "full_text": [
+   {
+    "section_name": "Introduction",
+    "paragraphs": [
+     "Sentiment analysis of social media text is difficult because tweets are short, noisy and often code-mixed between Hindi and English.",
+     "Prior work relied on bag-of-words features with support vector machines, which struggle with transliterated words."
+    ]
+   },
+   {
+    "section_name": "Dataset",
+    "paragraphs": [
+     "We collected 15,000 Hindi tweets from the Twitter API and annotated them as positive, negative or neutral by three native speakers.",
+     "Inter-annotator agreement measured by Cohen's kappa was 0.78, indicating substantial agreement."
+    ]
+   },
+   {
+    "section_name": "Models",
+    "paragraphs": [
+     "Our main model fine-tunes multilingual BERT with a linear classification layer for three epochs using a learning rate of 2e-5.",
+     "As baselines we use a linear SVM over TF-IDF features and a bidirectional LSTM with FastText embeddings."
+    ]
+   },
+   {
+    "section_name": "Results",
+    "paragraphs": [
+     "Multilingual BERT reaches a macro F1 of 0.81 on the test set, outperforming the SVM baseline by six points.",
+     "Error analysis shows that sarcasm and code-mixed hashtags remain the most frequent sources of mistakes."
+    ]
+   }
+  ],
+  "qas": [
+   {
+    "question": "What dataset do they use for sentiment classification?",
+    "question_id": "p1q1",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "15,000 Hindi tweets"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We collected 15,000 Hindi tweets from the Twitter API and annotated them as positive, negative or neutral by three native speakers."
+       ],
+       "highlighted_evidence": [
+        "We collected 15,000 Hindi tweets from the Twitter API and annotated them as positive, negative or neutral by three native speakers."
+       ]
+      },
+      "annotation_id": "p1q1-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "A corpus of 15,000 annotated Hindi tweets",
+       "evidence": [
+        "We collected 15,000 Hindi tweets from the Twitter API and annotated them as positive, negative or neutral by three native speakers."
+       ],
+       "highlighted_evidence": [
+        "We collected 15,000 Hindi tweets from the Twitter API and annotated them as positive, negative or neutral by three native speakers."
+       ]
+      },
+      "annotation_id": "p1q1-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "What are the baselines?",
+    "question_id": "p1q2",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "A linear SVM with TF-IDF features and a BiLSTM with FastText embeddings",
+       "evidence": [
+        "As baselines we use a linear SVM over TF-IDF features and a bidirectional LSTM with FastText embeddings."
+       ],
+       "highlighted_evidence": [
+        "As baselines we use a linear SVM over TF-IDF features and a bidirectional LSTM with FastText embeddings."
+       ]
+      },
+      "annotation_id": "p1q2-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "linear SVM over TF-IDF features",
+        "bidirectional LSTM with FastText embeddings"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "As baselines we use a linear SVM over TF-IDF features and a bidirectional LSTM with FastText embeddings."
+       ],
+       "highlighted_evidence": [
+        "As baselines we use a linear SVM over TF-IDF features and a bidirectional LSTM with FastText embeddings."
+       ]
+      },
+      "annotation_id": "p1q2-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "Does the model outperform the SVM baseline?",
+    "question_id": "p1q3",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": true,
+       "free_form_answer": "",
+       "evidence": [
+        "Multilingual BERT reaches a macro F1 of 0.81 on the test set, outperforming the SVM baseline by six points."
+       ],
+       "highlighted_evidence": [
+        "Multilingual BERT reaches a macro F1 of 0.81 on the test set, outperforming the SVM baseline by six points."
+       ]
+      },
+      "annotation_id": "p1q3-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": true,
+       "free_form_answer": "",
+       "evidence": [
+        "Multilingual BERT reaches a macro F1 of 0.81 on the test set, outperforming the SVM baseline by six points."
+       ],
+       "highlighted_evidence": [
+        "Multilingual BERT reaches a macro F1 of 0.81 on the test set, outperforming the SVM baseline by six points."
+       ]
+      },
+      "annotation_id": "p1q3-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "What learning rate is used for fine-tuning?",
+    "question_id": "p1q4",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "2e-5"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "Our main model fine-tunes multilingual BERT with a linear classification layer for three epochs using a learning rate of 2e-5."
+       ],
+       "highlighted_evidence": [
+        "Our main model fine-tunes multilingual BERT with a linear classification layer for three epochs using a learning rate of 2e-5."
+       ]
+      },
+      "annotation_id": "p1q4-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "How many GPUs were used for training?",
+    "question_id": "p1q5",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p1q5-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p1q5-1",
+      "worker_id": "w1"
+     }
+    ]
+   }
+  ]
+ },
+ "P2": {
+  "title": "Back-Translation for Low-Resource Neural Machine Translation",
+  "abstract": "We investigate back-translation as a data augmentation technique for translating between English and Nepali, a low-resource language pair.",
+  "full_text": [
+   {
+    "section_name": "Introduction",
+    "paragraphs": [
+     "Neural machine translation requires large parallel corpora, which are unavailable for many low-resource languages such as Nepali.",
+     "Back-translation creates synthetic parallel data by translating monolingual target-language text into the source language."
+    ]
+   },
+   {
+    "section_name": "Method",
+    "paragraphs": [
+     "We train a Transformer base model on the available 120,000 parallel sentences and use it to back-translate 2 million monolingual Nepali sentences.",
+     "Synthetic data is filtered with a language identification model and a length ratio heuristic before being mixed with the real data."
+    ]
+   },
+   {
+    "section_name": "Evaluation",
+    "paragraphs": [
+     "We evaluate using BLEU on the FLORES development set and report statistical significance with paired bootstrap resampling.",
+     "Back-translation improves BLEU from 8.4 to 13.1 for English to Nepali translation."
+    ]
+   },
+   {
+    "section_name": "Related Work",
+    "paragraphs": [
+     "Sennrich et al. introduced back-translation for NMT, and later work studied sampling and tagged back-translation."
+    ]
+   }
+  ],
+  "qas": [
+   {
+    "question": "What metric do they use to evaluate translation quality?",
+    "question_id": "p2q1",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "BLEU"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We evaluate using BLEU on the FLORES development set and report statistical significance with paired bootstrap resampling."
+       ],
+       "highlighted_evidence": [
+        "We evaluate using BLEU on the FLORES development set and report statistical significance with paired bootstrap resampling."
+       ]
+      },
+      "annotation_id": "p2q1-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "BLEU on the FLORES development set"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We evaluate using BLEU on the FLORES development set and report statistical significance with paired bootstrap resampling."
+       ],
+       "highlighted_evidence": [
+        "We evaluate using BLEU on the FLORES development set and report statistical significance with paired bootstrap resampling."
+       ]
+      },
+      "annotation_id": "p2q1-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "How much does back-translation improve BLEU?",
+    "question_id": "p2q2",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "From 8.4 to 13.1 BLEU",
+       "evidence": [
+        "Back-translation improves BLEU from 8.4 to 13.1 for English to Nepali translation."
+       ],
+       "highlighted_evidence": [
+        "Back-translation improves BLEU from 8.4 to 13.1 for English to Nepali translation."
+       ]
+      },
+      "annotation_id": "p2q2-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "About 4.7 BLEU points",
+       "evidence": [
+        "Back-translation improves BLEU from 8.4 to 13.1 for English to Nepali translation."
+       ],
+       "highlighted_evidence": [
+        "Back-translation improves BLEU from 8.4 to 13.1 for English to Nepali translation."
+       ]
+      },
+      "annotation_id": "p2q2-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "How much monolingual data is back-translated?",
+    "question_id": "p2q3",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "2 million monolingual Nepali sentences"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We train a Transformer base model on the available 120,000 parallel sentences and use it to back-translate 2 million monolingual Nepali sentences."
+       ],
+       "highlighted_evidence": [
+        "We train a Transformer base model on the available 120,000 parallel sentences and use it to back-translate 2 million monolingual Nepali sentences."
+       ]
+      },
+      "annotation_id": "p2q3-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Do they filter the synthetic data?",
+    "question_id": "p2q4",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": true,
+       "free_form_answer": "",
+       "evidence": [
+        "Synthetic data is filtered with a language identification model and a length ratio heuristic before being mixed with the real data."
+       ],
+       "highlighted_evidence": [
+        "Synthetic data is filtered with a language identification model and a length ratio heuristic before being mixed with the real data."
+       ]
+      },
+      "annotation_id": "p2q4-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Which optimizer do they use?",
+    "question_id": "p2q5",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p2q5-0",
+      "worker_id": "w0"
+     }
+    ]
+   }
+  ]
+ },
+ "P3": {
+  "title": "Retrieval-Augmented Question Answering over Scientific Text",
+  "abstract": "We present a retrieval-augmented generation system for question answering over scientific articles and study the effect of chunk size and reranking.",
+  "full_text": [
+   {
+    "section_name": "Introduction",
+    "paragraphs": [
+     "Large language models hallucinate when asked about specific documents, so retrieval augmentation is used to ground the answers.",
+     "We study which design choices in the retrieval stage matter most for scientific question answering."
+    ]
+   },
+   {
+    "section_name": "System",
+    "paragraphs": [
+     "Our retriever combines BM25 with dense embeddings from a sentence encoder and merges both rankings with reciprocal rank fusion.",
+     "A cross-encoder reranker rescoring the top thirty candidates gives the final five passages that are given to the generator."
+    ]
+   },
+   {
+    "section_name": "Experiments",
+    "paragraphs": [
+     "Experiments use the Qasper benchmark, and we measure the fraction of questions whose evidence paragraph appears in the top five results.",
+     "Hybrid retrieval raises evidence recall at five from 62 percent to 71 percent compared with dense retrieval alone.",
+     "Adding the cross-encoder reranker brings a further improvement of four points at the cost of higher latency."
+    ]
+   },
+   {
+    "section_name": "Conclusion",
+    "paragraphs": [
+     "Retrieval quality is the main bottleneck of document question answering, and hybrid search with reranking is a strong default."
+    ]
+   }
+  ],
+  "qas": [
+   {
+    "question": "How do they combine BM25 and dense retrieval?",
+    "question_id": "p3q1",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "reciprocal rank fusion"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "Our retriever combines BM25 with dense embeddings from a sentence encoder and merges both rankings with reciprocal rank fusion."
+       ],
+       "highlighted_evidence": [
+        "Our retriever combines BM25 with dense embeddings from a sentence encoder and merges both rankings with reciprocal rank fusion."
+       ]
+      },
+      "annotation_id": "p3q1-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "They merge both rankings with reciprocal rank fusion",
+       "evidence": [
+        "Our retriever combines BM25 with dense embeddings from a sentence encoder and merges both rankings with reciprocal rank fusion."
+       ],
+       "highlighted_evidence": [
+        "Our retriever combines BM25 with dense embeddings from a sentence encoder and merges both rankings with reciprocal rank fusion."
+       ]
+      },
+      "annotation_id": "p3q1-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "What benchmark is used for the experiments?",
+    "question_id": "p3q2",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "Qasper"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "Experiments use the Qasper benchmark, and we measure the fraction of questions whose evidence paragraph appears in the top five results."
+       ],
+       "highlighted_evidence": [
+        "Experiments use the Qasper benchmark, and we measure the fraction of questions whose evidence paragraph appears in the top five results."
+       ]
+      },
+      "annotation_id": "p3q2-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "How many candidates does the reranker rescore?",
+    "question_id": "p3q3",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "top thirty candidates"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "A cross-encoder reranker rescoring the top thirty candidates gives the final five passages that are given to the generator."
+       ],
+       "highlighted_evidence": [
+        "A cross-encoder reranker rescoring the top thirty candidates gives the final five passages that are given to the generator."
+       ]
+      },
+      "annotation_id": "p3q3-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Does hybrid retrieval improve over dense retrieval alone?",
+    "question_id": "p3q4",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": true,
+       "free_form_answer": "",
+       "evidence": [
+        "Hybrid retrieval raises evidence recall at five from 62 percent to 71 percent compared with dense retrieval alone."
+       ],
+       "highlighted_evidence": [
+        "Hybrid retrieval raises evidence recall at five from 62 percent to 71 percent compared with dense retrieval alone."
+       ]
+      },
+      "annotation_id": "p3q4-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "What is the size of the language model used as generator?",
+    "question_id": "p3q5",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p3q5-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p3q5-1",
+      "worker_id": "w1"
+     }
+    ]
+   }
+  ]
+ },
+ "P4": {
+  "title": "Conformer Encoders for End-to-End Speech Recognition",
+  "abstract": "We evaluate Conformer encoders for automatic speech recognition on LibriSpeech and analyse the contribution of convolution modules.",
+  "full_text": [
+   {
+    "section_name": "Introduction",
+    "paragraphs": [
+     "End-to-end speech recognition maps acoustic features directly to text without separate pronunciation and language models.",
+     "Conformer blocks combine self-attention for global context with convolution for local acoustic patterns."
+    ]
+   },
+   {
+    "section_name": "Setup",
+    "paragraphs": [
+     "We train on the 960 hours of LibriSpeech and use 80-dimensional log-mel filterbank features with SpecAugment for regularisation.",
+     "The model has 12 encoder layers and is optimised with Adam and a warmup schedule for 100 epochs."
+    ]
+   },
+   {
+    "section_name": "Results",
+    "paragraphs": [
+     "On the test-clean set the Conformer achieves a word error rate of 2.1 percent, compared with 2.8 percent for a Transformer encoder.",
+     "Removing the convolution module increases the word error rate by 0.4 points absolute, showing that local modelling matters."
+    ]
+   }
+  ],
+  "qas": [
+   {
+    "question": "What dataset is the speech recognition model trained on?",
+    "question_id": "p4q1",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "960 hours of LibriSpeech"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We train on the 960 hours of LibriSpeech and use 80-dimensional log-mel filterbank features with SpecAugment for regularisation."
+       ],
+       "highlighted_evidence": [
+        "We train on the 960 hours of LibriSpeech and use 80-dimensional log-mel filterbank features with SpecAugment for regularisation."
+       ]
+      },
+      "annotation_id": "p4q1-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "What word error rate does the Conformer achieve on test-clean?",
+    "question_id": "p4q2",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "2.1 percent"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "On the test-clean set the Conformer achieves a word error rate of 2.1 percent, compared with 2.8 percent for a Transformer encoder."
+       ],
+       "highlighted_evidence": [
+        "On the test-clean set the Conformer achieves a word error rate of 2.1 percent, compared with 2.8 percent for a Transformer encoder."
+       ]
+      },
+      "annotation_id": "p4q2-0",
+      "worker_id": "w0"
+     },
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "2.1%",
+       "evidence": [
+        "On the test-clean set the Conformer achieves a word error rate of 2.1 percent, compared with 2.8 percent for a Transformer encoder."
+       ],
+       "highlighted_evidence": [
+        "On the test-clean set the Conformer achieves a word error rate of 2.1 percent, compared with 2.8 percent for a Transformer encoder."
+       ]
+      },
+      "annotation_id": "p4q2-1",
+      "worker_id": "w1"
+     }
+    ]
+   },
+   {
+    "question": "How many encoder layers does the model have?",
+    "question_id": "p4q3",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "12 encoder layers"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "The model has 12 encoder layers and is optimised with Adam and a warmup schedule for 100 epochs."
+       ],
+       "highlighted_evidence": [
+        "The model has 12 encoder layers and is optimised with Adam and a warmup schedule for 100 epochs."
+       ]
+      },
+      "annotation_id": "p4q3-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Does removing the convolution module hurt performance?",
+    "question_id": "p4q4",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [],
+       "yes_no": true,
+       "free_form_answer": "",
+       "evidence": [
+        "Removing the convolution module increases the word error rate by 0.4 points absolute, showing that local modelling matters."
+       ],
+       "highlighted_evidence": [
+        "Removing the convolution module increases the word error rate by 0.4 points absolute, showing that local modelling matters."
+       ]
+      },
+      "annotation_id": "p4q4-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Which data augmentation is used for regularisation?",
+    "question_id": "p4q5",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": false,
+       "extractive_spans": [
+        "SpecAugment"
+       ],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [
+        "We train on the 960 hours of LibriSpeech and use 80-dimensional log-mel filterbank features with SpecAugment for regularisation."
+       ],
+       "highlighted_evidence": [
+        "We train on the 960 hours of LibriSpeech and use 80-dimensional log-mel filterbank features with SpecAugment for regularisation."
+       ]
+      },
+      "annotation_id": "p4q5-0",
+      "worker_id": "w0"
+     }
+    ]
+   },
+   {
+    "question": "Is the model evaluated on a Hindi test set?",
+    "question_id": "p4q6",
+    "answers": [
+     {
+      "answer": {
+       "unanswerable": true,
+       "extractive_spans": [],
+       "yes_no": null,
+       "free_form_answer": "",
+       "evidence": [],
+       "highlighted_evidence": []
+      },
+      "annotation_id": "p4q6-0",
+      "worker_id": "w0"
+     }
+    ]
+   }
+  ]
+ }
+}
