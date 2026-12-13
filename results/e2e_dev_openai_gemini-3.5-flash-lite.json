@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "llm": "openai:gemini-3.5-flash-lite",
+    "judge": "openai:gemini-3.1-flash-lite",
+    "eval_split": "dev",
+    "scope": "paper",
+    "k": 5,
+    "max_rewrites": 2,
+    "seed": 0,
+    "index_splits": [
+      "train",
+      "dev",
+      "test"
+    ],
+    "n_requested": 100,
+    "n_paired": 100,
+    "n_failed_calls": 0,
+    "completed_per_pipeline": {
+      "naive": 100,
+      "hybrid_rerank": 100,
+      "agentic": 100
+    },
+    "quota_exhausted": false,
+    "quota_message": "",
+    "date": "2026-12-13T18:43:15+00:00"
+  },
+  "pipelines": {
+    "naive": {
+      "n": 100,
+      "n_answerable": 92,
+      "f1_all": {
+        "mean": 0.4633317922631144,
+        "ci": [
+          0.3876776291999832,
+          0.5373928540762729
+        ],
+        "n": 100
+      },
+      "f1_answerable": {
+        "mean": 0.427534556807733,
+        "ci": [
+          0.3471735784887117,
+          0.5037250282647607
+        ],
+        "n": 92
+      },
+      "refusal": {
+        "precision": 0.19444444444444445,
+        "recall": 0.875,
+        "f1": 0.3181818181818182,
+        "accuracy": 0.7,
+        "n_gold_unanswerable": 8,
+        "n_pred_unanswerable": 36
+      },
+      "context_hit": {
+        "mean": 0.6818181818181818,
+        "ci": [
+          0.5795454545454546,
+          0.7727272727272727
+        ],
+        "n": 88
+      },
+      "avg_llm_calls": 1.0,
+      "avg_latency_ms": 505.97554917563684,
+      "f1_by_type": {
+        "abstractive": 0.24806209271146362,
+        "boolean": 0.5042016806722689,
+        "extractive": 0.5065723420195738,
+        "none": 0.875
+      },
+      "judge_correct": {
+        "mean": 0.58,
+        "ci": [
+          0.495,
+          0.675
+        ],
+        "n": 100
+      },
+      "judge_faithful": null
+    },
+    "hybrid_rerank": {
+      "n": 100,
+      "n_answerable": 92,
+      "f1_all": {
+        "mean": 0.4561797792723608,
+        "ci": [
+          0.3788256503375574,
+          0.5384191213684981
+        ],
+        "n": 100
+      },
+      "f1_answerable": {
+        "mean": 0.41976062964387045,
+        "ci": [
+          0.3369523175350851,
+          0.49684671605297354
+        ],
+        "n": 92
+      },
+      "refusal": {
+        "precision": 0.19444444444444445,
+        "recall": 0.875,
+        "f1": 0.3181818181818182,
+        "accuracy": 0.7,
+        "n_gold_unanswerable": 8,
+        "n_pred_unanswerable": 36
+      },
+      "context_hit": {
+        "mean": 0.6931818181818182,
+        "ci": [
+          0.6022727272727273,
+          0.7840909090909091
+        ],
+        "n": 88
+      },
+      "avg_llm_calls": 1.0,
+      "avg_latency_ms": 801.4418826170731,
+      "f1_by_type": {
+        "abstractive": 0.26414624783527224,
+        "boolean": 0.5714285714285714,
+        "extractive": 0.4644376597569692,
+        "none": 0.875
+      },
+      "judge_correct": {
+        "mean": 0.59,
+        "ci": [
+          0.5,
+          0.685
+        ],
+        "n": 100
+      },
+      "judge_faithful": null
+    },
+    "agentic": {
+      "n": 100,
+      "n_answerable": 92,
+      "f1_all": {
+        "mean": 0.5014631457297242,
+        "ci": [
+          0.42241570382644,
+          0.5770744026313531
+        ],
+        "n": 100
+      },
+      "f1_answerable": {
+        "mean": 0.4689816801410045,
+        "ci": [
+          0.3878179803647968,
+          0.5492320316690964
+        ],
+        "n": 92
+      },
+      "refusal": {
+        "precision": 0.25,
+        "recall": 0.875,
+        "f1": 0.3888888888888889,
+        "accuracy": 0.78,
+        "n_gold_unanswerable": 8,
+        "n_pred_unanswerable": 28
+      },
+      "context_hit": {
+        "mean": 0.8068181818181818,
+        "ci": [
+          0.7272727272727273,
+          0.8863636363636364
+        ],
+        "n": 88
+      },
+      "avg_llm_calls": 3.66,
+      "avg_latency_ms": 21778.485718526645,
+      "f1_by_type": {
+        "abstractive": 0.28050458604234996,
+        "boolean": 0.5714285714285714,
+        "extractive": 0.5458437232757325,
+        "none": 0.875
+      },
+      "judge_correct": {
+        "mean": 0.65,
+        "ci": [
+          0.56,
+          0.74
+        ],
+        "n": 100
+      },
+      "judge_faithful": null
+    }
+  }
+}

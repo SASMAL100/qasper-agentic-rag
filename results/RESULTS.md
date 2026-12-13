@@ -39,8 +39,19 @@ Embedder `BAAI/bge-small-en-v1.5`, reranker `BAAI/bge-reranker-base`, index over
 
 Hit@5 by answer type: **random**: extractive 0% (n=540), abstractive 0% (n=246), boolean 0% (n=100); **bm25**: extractive 12% (n=540), abstractive 22% (n=246), boolean 11% (n=100); **dense**: extractive 13% (n=540), abstractive 16% (n=246), boolean 10% (n=100); **hybrid**: extractive 15% (n=540), abstractive 22% (n=246), boolean 13% (n=100); **hybrid_rerank**: extractive 17% (n=540), abstractive 22% (n=246), boolean 12% (n=100)
 
+### End-to-end QA - LLM `openai:gemini-3.5-flash-lite`, eval split `dev`, scope `paper`, 100 questions (92 answerable)
+Answer F1 = max token-F1 over annotator references (official Qasper metric). Refusal = detecting unanswerable questions. Values in %, 95% bootstrap CI where shown. All pipelines are compared on the same (paired) questions.
+
+| Pipeline | F1 (answerable) | F1 (all) | Context Hit | Refusal P / R / F1 | LLM-judge correct | Faithfulness | LLM calls | ms/q |
+|---|---|---|---|---|---|---|---|---|
+| naive | 42.8 [34.7-50.4] | 46.3 [38.8-53.7] | 68.2 [58.0-77.3] | 19 / 88 / 32 | 58.0 [49.5-67.5] | - | 1.0 | 506 |
+| hybrid_rerank | 42.0 [33.7-49.7] | 45.6 [37.9-53.8] | 69.3 [60.2-78.4] | 19 / 88 / 32 | 59.0 [50.0-68.5] | - | 1.0 | 801 |
+| agentic | 46.9 [38.8-54.9] | 50.1 [42.2-57.7] | 80.7 [72.7-88.6] | 25 / 88 / 39 | 65.0 [56.0-74.0] | - | 3.7 | 21778 |
+
 ![retrieval_paper_dev.png](results/retrieval_paper_dev.png)
 
 ![retrieval_paper_test.png](results/retrieval_paper_test.png)
 
 ![retrieval_corpus_dev.png](results/retrieval_corpus_dev.png)
+
+![e2e_dev_openai_gemini-3.5-flash-lite.png](results/e2e_dev_openai_gemini-3.5-flash-lite.png)
