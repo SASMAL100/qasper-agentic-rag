@@ -158,6 +158,22 @@ Answer F1 = max token-F1 over annotator references (official Qasper metric). Ref
 
 <!-- RESULTS:END -->
 
+### Paired significance tests (dev, 100 questions)
+
+Per-question differences between pipelines on the same questions, 10,000 bootstrap resamples. Context hit uses the 88 questions with text evidence, answer F1 the 92 answerable questions.
+
+| Comparison | Metric | Difference (pts) | 95% CI |
+|---|---|---|---|
+| agentic vs hybrid+rerank | Context hit | +11.4 | [+3.4, +19.3] |
+| agentic vs naive | Context hit | +12.5 | [+2.3, +22.7] |
+| agentic vs hybrid+rerank | LLM-judge correct | +6.0 | [+0.5, +12.0] |
+| agentic vs naive | LLM-judge correct | +7.0 | [-1.0, +15.5] |
+| agentic vs hybrid+rerank | Answer F1 | +4.9 | [+0.4, +10.0] |
+| agentic vs naive | Answer F1 | +4.1 | [-2.9, +10.9] |
+| hybrid+rerank vs naive | Answer F1 | -0.8 | [-7.5, +6.0] |
+
+Only the context-hit gains are clearly separated from zero; the answer-level gains are small and borderline at n=100. Latency (ms/q) in the table above includes client-side rate limiting for the free-tier API (`LLM_RPM=10`), so LLM calls per question is the fair cost measure. The faithfulness judge was not run, and the model over-refuses (refusal precision 19-25%), which is the main remaining error.
+
 ## Metrics
 
 | Metric | Meaning |
